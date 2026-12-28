@@ -1,4 +1,4 @@
-"""Draw the charts in media/ from results/summary.json."""
+"""Draw the charts in media/ from results/."""
 import json
 
 import matplotlib
@@ -85,3 +85,33 @@ ax.set_xlabel("Difference in pass rate, percentage points (95% interval)")
 ax.grid(axis="x", color=GRID), ax.set_axisbelow(True), ax.tick_params(length=0), ax.spines[:].set_visible(False)
 solved = [OUT[n]["mean"]["pass_plus"] for n in NAMES]
 finish(fig, f"Every setup solved {min(solved):.0f} to {max(solved):.0f} of 542 problems", f"HumanEval+ and MBPP+. The baseline solves {OUT['baseline']['mean']['pass_plus']:.0f}.", "quality.png")
+
+# Other models: copied from https://evalplus.github.io/results.json (data of December 2024). Not measured here.
+def own(config):
+    rows = json.loads((HERE / "results" / f"{config}-r1" / "scores.json").read_text(encoding="utf-8"))
+    sets = [[r["plus"] for r in rows if r["task_id"].startswith(p)] for p in ("HumanEval", "Mbpp")]
+    return [round(100 * sum(s) / len(s), 1) for s in sets]
+
+
+GROUPS = {"On my PC at home, 16 GB card": {"Qwen4 35B, defaults": own("baseline"), "Qwen4 35B, three settings": own("combined-short-prompts")},
+          "Only through the company's service (2024)": {"OpenAI o1 Preview": [89.0, 80.2], "OpenAI GPT-4o": [87.2, 72.2], "Claude 3.5 Sonnet": [81.7, 74.3]},
+          "Open weights, but needs a server (2024)": {"DeepSeek-V3": [86.6, 73.0]},
+          "Open weights, home size (2024)": {"Qwen2.5-Coder-32B": [87.2, 77.0]}}
+fig, axes = plt.subplots(1, 2, figsize=(10, 6.4), sharey=True)
+for k, (ax, title) in enumerate(zip(axes, ("HumanEval+, % solved", "MBPP+, % solved"))):
+    y, ticks = 0, {}
+    for g, (group, models) in enumerate(GROUPS.items()):
+        if k == 0:
+            ax.text(-.605, y, group, transform=ax.get_yaxis_transform(), va="center", fontsize=11.5, fontweight="bold", color=SHORT if g == 0 else INK)
+        for name, scores in models.items():
+            y += 1
+            ticks[y] = name
+            ax.barh(y, scores[k], height=.66, color=SHORT if g == 0 else SINGLE)
+            ax.text(scores[k] + 1.5, y, f"{scores[k]:.1f}", va="center", fontsize=12, fontweight="bold" if g == 0 else "normal")
+        y += 1.25
+    ax.set_yticks(list(ticks), ticks.values(), fontsize=12)
+    ax.set_ylim(y - .6, -.6), ax.set_xlim(0, 104), ax.set_xticks([])
+    ax.set_title(title, loc="left", fontsize=12.5, color=INK), ax.tick_params(length=0), ax.spines[:].set_visible(False)
+finish(fig, "On two coding tests, a home PC now scores like the big company models of 2024",
+       "Two tests of short Python functions. Background, not a ranking: other scores come from the EvalPlus leaderboard (Dec 2024),\n"
+       "with different prompts and scorer. Today's GPT and Claude are not on it. Qwen4 is newer and may have seen these problems.", "home_vs_company.png")

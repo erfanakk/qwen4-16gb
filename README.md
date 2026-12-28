@@ -83,6 +83,8 @@ A [llama.cpp report](https://github.com/ggml-org/llama.cpp/issues/34508) says th
 
 ### Next to the company models of 2024
 
+![Bar charts of the share of problems solved on HumanEval+ and MBPP+. At home: Qwen4 35B with defaults 86.6 and 77.8, with three settings 89.0 and 76.7. Company service in 2024: o1 Preview 89.0 and 80.2, GPT-4o 87.2 and 72.2, Claude 3.5 Sonnet 81.7 and 74.3. Open weights: DeepSeek-V3 86.6 and 73.0, Qwen2.5-Coder-32B 87.2 and 77.0.](media/home_vs_company.png)
+
 Background, not a ranking. The other rows are copied from the [EvalPlus leaderboard](https://evalplus.github.io/leaderboard.html) (data of December 2024, read on 2026-12-28). I did not run those models.
 
 | Model | Where it runs | HumanEval+ | MBPP+ |
