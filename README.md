@@ -6,14 +6,14 @@ Run a 32.9 GB mixture-of-experts model on a 16 GB GPU, and measure which llama.c
 
 - **Short prompts: 46 to 71 tokens per second end to end (1.53x)** with three of the five techniques. The time per problem falls by a factor of 1.46, because a few MTP answers ran much longer (5% more tokens in total).
 - **Prompts of about 8,000 tokens: first token after 3.3 s instead of 19.9 s** with all five. Loading the n-gram table into RAM brings it to 7.7 s on its own, because the baseline reads that table from a cold SATA disk.
-- **Coding score: 436 of 542 problems before, 436 (three techniques) and 434 (all five) after.**
+- **Coding score: 436 of 542 problems before, 436 (three techniques) and 434 (all five) after.** The weights and the quantization are the same in every setup.
 - Two of the five techniques make short prompts *slower* when used alone.
 
 ![End-to-end and generation speed](media/speed.png)
 
 ## Which settings to use
 
-**Short prompts** (chat, small functions): table in RAM, pinned memory, MTP.
+**Short prompts with short answers** (small functions): table in RAM, pinned memory, MTP. With answers of 300 tokens or more, all five were faster (94 against 88 tokens per second end to end), but only 23 of the 542 problems had answers that long in both setups.
 
 ```bash
 llama-server -m MODEL-00001-of-00003.gguf -c 16384 -np 1 --jinja --cache-ram 0 --fit-device-limit 13800 \
@@ -21,7 +21,7 @@ llama-server -m MODEL-00001-of-00003.gguf -c 16384 -np 1 --jinja --cache-ram 0 -
   -md DRAFT.gguf --spec-type draft-mtp --spec-draft-n-max 2
 ```
 
-**Long prompts** (whole files, documents): all five.
+**Long prompts** (whole files, documents) or long answers: all five.
 
 ```bash
 llama-server -m MODEL-00001-of-00003.gguf -c 16384 -np 1 --jinja --cache-ram 0 --fit-device-limit 13800 \
@@ -30,7 +30,7 @@ llama-server -m MODEL-00001-of-00003.gguf -c 16384 -np 1 --jinja --cache-ram 0 -
   -b 8192 -ub 8192 --fit off -ngl 99 --cpu-moe --moe-cache-mib 5850
 ```
 
-The memory numbers fit a 16 GB card with about 1.2 GB used by the desktop, a context of 16,384 tokens and one user. A larger context needs a smaller cache. `--cache-ram 0` turns off the prompt cache for the benchmark. Leave it out for normal use. All five together need about 44 GiB of system RAM, the whole computer included.
+The memory numbers fit a 16 GB card with about 1.2 GB used by the desktop, a context of 16,384 tokens and one user. A larger context needs a smaller cache. `--cache-ram 0` turns off the prompt cache for the benchmark. Leave it out for normal use. The whole computer used about 34 GiB of RAM with three techniques and 44 GiB with all five.
 
 The setup with all five starts later on prompts of about 100 tokens and earlier on 2,000 tokens. I did not measure points in between.
 
@@ -40,7 +40,7 @@ The setup with all five starts later on prompts of about 100 tokens and earlier 
 
 | | Technique | What changes | Alone, end to end | Alone, 8k prompt speed |
 |---|---|---|---:|---:|
-| 1 | Table in RAM | The 11 GB n-gram table is loaded into RAM. By default its rows are read from the disk when needed | 1.08x | 2.54x |
+| 1 | Table in RAM | The 11.5 GB n-gram table is loaded into RAM. By default its rows are read from the disk when needed | 1.08x | 2.54x |
 | 2 | Expert cache | All experts stay in RAM, recently used ones are cached in VRAM. By default whole layers are placed on the GPU | 0.92x | 0.71x |
 | 3 | Pinned memory | CPU weights sit in pinned memory, not in a memory-mapped file | 1.06x | 1.12x |
 | 4 | MTP drafting | The model's own multi-token head guesses 2 tokens, the model checks them in one step. 93% of the guesses were accepted | 1.30x | 0.91x |
@@ -77,9 +77,25 @@ GPU and CPU use, VRAM, RAM, power, latency percentiles and long-prompt tables ar
 
 ![Solved problems](media/quality.png)
 
-For every configuration the 95% interval stays above -3 points, the limit written down before the runs. Smaller losses cannot be excluded. The answers are not identical: MTP drafting changed 123 of 542 answers, the micro-batch 100, the expert cache 74, and all five together 132. The table in RAM and pinned memory changed none. Both repeats of a configuration gave the same text, so the second run adds nothing to the quality evidence.
+For every configuration the 95% interval stays above -3 points, the limit written down before the runs. Smaller losses cannot be excluded. The answers are not identical: MTP drafting changed 123 of 542 answers, the micro-batch 100, the expert cache 74, and all five together 132. The table in RAM and pinned memory changed none. With the three techniques, 530 of the 542 problems keep their outcome: 6 were lost and 6 gained (HumanEval+ 142 to 146 of 164, MBPP+ 294 to 290 of 378). Both repeats of a configuration gave the same text, so the second run adds nothing to the quality evidence.
 
 A [llama.cpp report](https://github.com/ggml-org/llama.cpp/issues/34508) says that a fast path of the expert cache changes outputs. Here all 542 answers were the same with that path on and off. That report is about another build and quantization, so this does not refute it.
+
+### Next to the company models of 2024
+
+Background, not a ranking. The other rows are copied from the [EvalPlus leaderboard](https://evalplus.github.io/leaderboard.html) (data of December 2024, read on 2026-12-28). I did not run those models.
+
+| Model | Where it runs | HumanEval+ | MBPP+ |
+|---|---|---:|---:|
+| **Qwen4-35B-A3B Q4_K_M, baseline** | this PC, 16 GB card | 86.6% | 77.8% |
+| **Qwen4-35B-A3B Q4_K_M, table + pinned + MTP** | this PC, 16 GB card | 89.0% | 76.7% |
+| OpenAI O1 Preview (Sept 2024) | company service only | 89.0% | 80.2% |
+| OpenAI GPT 4o (Aug 2024) | company service only | 87.2% | 72.2% |
+| Anthropic Claude Sonnet 3.5 (June 2024) | company service only | 81.7% | 74.3% |
+| DeepSeek-V3 (Nov 2024) | open weights, server size | 86.6% | 73.0% |
+| Qwen2.5-Coder-32B-Instruct | open weights, home size | 87.2% | 77.0% |
+
+My prompts and my scorer differ from theirs, so gaps of a few points mean little. Qwen4 is newer and may have seen these public problems in training. Current GPT, Claude and DeepSeek models are not on the leaderboard, and neither is Kimi. Speed is left out, because those models run on servers.
 
 ## How it was measured
 
@@ -140,7 +156,7 @@ Model: `Qwen4-35B-A3B-Q4_K_M-0000{1,2,3}-of-00003.gguf` and the draft head `mtp-
 - "All five" is the best of the setups in the table for long prompts, not the best possible one. Table, pinned memory, MTP and a larger micro-batch without the expert cache was not tested. A short tuning run with only the table in RAM and a micro-batch of 2048 was faster at 2k (1,665 against 1,229 tokens per second) and slightly slower at 8k (2,053 against 2,299). It had no VRAM limit and used different prompts, so this is a hint, not a result.
 - The interval covers the choice of problems, not drift between runs.
 - The settings were chosen with short tuning runs, and those runs touched 40 of the 542 problems. The stopped first attempt answered 184.
-- Pass rates come from my own scorer with EvalPlus tests. Do not compare them with the official leaderboard.
+- Pass rates come from my own scorer with EvalPlus tests. They are not official leaderboard results. My scorer allows 180 seconds per answer, which is looser than EvalPlus. Two solved MBPP+ problems (392 and 599) needed 15 seconds or more here, so a stricter limit would score them as failed in every setup. The runs were scored with a limit of 60 seconds. Afterwards I checked every timeout and these two problems again with 180 seconds, and no result changed.
 - Joules cover the GPU only.
 
 ## References

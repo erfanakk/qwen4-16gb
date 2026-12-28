@@ -15,7 +15,7 @@ from pathlib import Path
 
 from data_sets import extract_code, problems
 
-TIMEOUT_S = 60
+TIMEOUT_S = 180
 RULES = Path(__file__).with_name("evalplus_rules.py").read_text(encoding="utf-8")
 RUNNER = r'''
 import copy, math, pickle, sys
