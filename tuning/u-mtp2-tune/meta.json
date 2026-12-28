@@ -1,0 +1,36 @@
+{
+ "config": "u-mtp2",
+ "load_s": 92.1,
+ "wall_s": 61.1,
+ "args": [
+  "--port",
+  "8099",
+  "-c",
+  "16384",
+  "-np",
+  "1",
+  "--jinja",
+  "--cache-ram",
+  "0",
+  "--host",
+  "127.0.0.1",
+  "--lazy-mode",
+  "off",
+  "-md",
+  "D:/linkdin/opt_llm/models/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+  "--spec-type",
+  "draft-mtp",
+  "--spec-draft-n-max",
+  "2"
+ ],
+ "finished": "2026-12-27 15:26:22",
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "threads": 24,
+  "ram_gib": 63.5,
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "driver": "610.88",
+  "pcie": "gen5 x8"
+ }
+}

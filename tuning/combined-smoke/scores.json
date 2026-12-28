@@ -1,0 +1,146 @@
+[
+ {
+  "task_id": "Mbpp/803",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/17",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/137",
+  "base": true,
+  "plus": false,
+  "error": "ZeroDivisionError: division by zero"
+ },
+ {
+  "task_id": "Mbpp/84",
+  "base": false,
+  "plus": false,
+  "error": "AssertionError"
+ },
+ {
+  "task_id": "HumanEval/151",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/580",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/140",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/144",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/56",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/68",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/126",
+  "base": true,
+  "plus": false,
+  "error": "timeout"
+ },
+ {
+  "task_id": "Mbpp/90",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/153",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/133",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/127",
+  "base": false,
+  "plus": false,
+  "error": "AssertionError"
+ },
+ {
+  "task_id": "HumanEval/108",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/623",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/152",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/102",
+  "base": true,
+  "plus": false,
+  "error": "AssertionError"
+ },
+ {
+  "task_id": "Mbpp/772",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "Mbpp/804",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/73",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/146",
+  "base": true,
+  "plus": true,
+  "error": ""
+ },
+ {
+  "task_id": "HumanEval/22",
+  "base": true,
+  "plus": false,
+  "error": "AssertionError"
+ }
+]

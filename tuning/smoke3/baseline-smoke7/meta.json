@@ -1,0 +1,43 @@
+{
+ "config": "baseline",
+ "cold_share_at_start": 1.0,
+ "vram_before_mib": 821,
+ "vram_peak_mib": 14883,
+ "programs_cpu_mean": 1.4,
+ "disturbed_share": 0.0,
+ "valid": true,
+ "invalid_because": [],
+ "load_s": 61.4,
+ "wall_s": 219.4,
+ "args": [
+  "--port",
+  "8099",
+  "-c",
+  "16384",
+  "-np",
+  "1",
+  "--jinja",
+  "--cache-ram",
+  "0",
+  "--fit-device-limit",
+  "13800",
+  "--host",
+  "127.0.0.1"
+ ],
+ "env": {},
+ "code_sha256": {
+  "bench.py": "2e36f2eb10eee68e1a56049fa07454705cd315b6bbcdaffc553e53c746007bdf",
+  "configs.json": "289f3bfbefee575b8ef98cf90c51b78bbe8d17039a817e27587d15fbae36032d",
+  "data_sets.py": "3f826ea6ca02e9ef02e7506338412dd359d27c16b364833d25475f00fce434c4"
+ },
+ "finished": "2026-12-27 18:02:21",
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "threads": 24,
+  "ram_gib": 63.5,
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "driver": "610.88",
+  "pcie": "gen5 x8"
+ }
+}

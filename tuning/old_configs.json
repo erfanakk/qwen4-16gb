@@ -1,0 +1,411 @@
+{
+ "t-lazyoff": {
+  "about": "tuning",
+  "args": [
+   "--lazy-mode",
+   "off"
+  ]
+ },
+ "t-threads8": {
+  "about": "tuning",
+  "args": [
+   "-t",
+   "8",
+   "-tb",
+   "24"
+  ]
+ },
+ "t-threads16": {
+  "about": "tuning",
+  "args": [
+   "-t",
+   "16",
+   "-tb",
+   "24"
+  ]
+ },
+ "t-ub2048": {
+  "about": "tuning",
+  "args": [
+   "-b",
+   "2048",
+   "-ub",
+   "2048"
+  ]
+ },
+ "t-ub4096": {
+  "about": "tuning",
+  "args": [
+   "-b",
+   "4096",
+   "-ub",
+   "4096"
+  ]
+ },
+ "t-cache8192": {
+  "about": "tuning",
+  "args": [
+   "--fit",
+   "off",
+   "-ngl",
+   "99",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "8192"
+  ]
+ },
+ "t-cache9728": {
+  "about": "tuning",
+  "args": [
+   "--fit",
+   "off",
+   "-ngl",
+   "99",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "9728"
+  ]
+ },
+ "t-cache11264": {
+  "about": "tuning",
+  "args": [
+   "--fit",
+   "off",
+   "-ngl",
+   "99",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "11264"
+  ]
+ },
+ "t-cache9728-none": {
+  "about": "tuning",
+  "args": [
+   "--fit",
+   "off",
+   "-ngl",
+   "99",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "9728",
+   "--load-mode",
+   "none"
+  ]
+ },
+ "t-cachefit": {
+  "about": "tuning",
+  "args": [
+   "--moe-cache-fit"
+  ]
+ },
+ "t-mtp1": {
+  "about": "tuning",
+  "args": [
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1"
+  ]
+ },
+ "t-mtp2": {
+  "about": "tuning",
+  "args": [
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ },
+ "t-mtp3": {
+  "about": "tuning",
+  "args": [
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ]
+ },
+ "u-ub2048": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "-b",
+   "2048",
+   "-ub",
+   "2048"
+  ]
+ },
+ "u-threads16": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "-t",
+   "16",
+   "-tb",
+   "24"
+  ]
+ },
+ "u-mtp2": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ },
+ "u-mtp3": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ]
+ },
+ "u-cachefit": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit"
+  ]
+ },
+ "u-cachefit-hostlookup": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit"
+  ],
+  "env": {
+   "LLAMA_MOE_CACHE_IN_GRAPH": "0"
+  }
+ },
+ "u-cachefit-ub2048": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit",
+   "-b",
+   "2048",
+   "-ub",
+   "2048"
+  ]
+ },
+ "u-cachefit-mtp1": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1"
+  ]
+ },
+ "u-cachefit-mtp2": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ },
+ "u-cachefit-mtp2-ub2048": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit",
+   "-b",
+   "2048",
+   "-ub",
+   "2048",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ },
+ "u-cachefit-mtp3-ub2048": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit",
+   "-b",
+   "2048",
+   "-ub",
+   "2048",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ]
+ },
+ "u-cachefit-mtp2-ub2048-hostlookup": {
+  "about": "tuning, second sweep",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit",
+   "-b",
+   "2048",
+   "-ub",
+   "2048",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "env": {
+   "LLAMA_MOE_CACHE_IN_GRAPH": "0"
+  }
+ },
+ "v-combined-threads16": {
+  "about": "tuning: do threads still matter with the cache?",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--moe-cache-fit",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2",
+   "-t",
+   "16",
+   "-tb",
+   "24"
+  ]
+ },
+ "w-combined-mtp3": {
+  "about": "tuning",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--load-mode",
+   "none",
+   "-b",
+   "8192",
+   "-ub",
+   "8192",
+   "--spec-draft-n-ubatch",
+   "512",
+   "--fit",
+   "off",
+   "-ngl",
+   "99",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "6400",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ]
+ },
+ "w-combined-share10": {
+  "about": "tuning",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--load-mode",
+   "none",
+   "-b",
+   "8192",
+   "-ub",
+   "8192",
+   "--spec-draft-n-ubatch",
+   "512",
+   "--fit",
+   "off",
+   "-ngl",
+   "99",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "6400",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2",
+   "--moe-cache-cpu-share",
+   "0.1"
+  ]
+ },
+ "w-micro-batch-2048": {
+  "about": "tuning",
+  "args": [
+   "-b",
+   "2048",
+   "-ub",
+   "2048"
+  ]
+ },
+ "x-combined-ub2048": {
+  "about": "combined with a 2048 micro-batch and a larger cache",
+  "args": [
+   "--lazy-mode",
+   "off",
+   "--load-mode",
+   "none",
+   "-b",
+   "2048",
+   "-ub",
+   "2048",
+   "--spec-draft-n-ubatch",
+   "512",
+   "--fit",
+   "off",
+   "-ngl",
+   "99",
+   "--cpu-moe",
+   "--moe-cache-mib",
+   "7300",
+   "-md",
+   "{draft}",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ]
+ }
+}

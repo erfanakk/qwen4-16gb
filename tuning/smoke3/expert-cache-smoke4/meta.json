@@ -1,0 +1,43 @@
+{
+ "config": "expert-cache",
+ "cold_share_at_start": 1.0,
+ "vram_before_mib": 812,
+ "vram_peak_mib": 14844,
+ "busy_share": 0.024,
+ "valid": true,
+ "invalid_because": [],
+ "load_s": 55.8,
+ "wall_s": 249.0,
+ "args": [
+  "--port",
+  "8099",
+  "-c",
+  "16384",
+  "-np",
+  "1",
+  "--jinja",
+  "--cache-ram",
+  "0",
+  "--fit-device-limit",
+  "13800",
+  "--host",
+  "127.0.0.1",
+  "--fit",
+  "off",
+  "-ngl",
+  "99",
+  "--cpu-moe",
+  "--moe-cache-mib",
+  "10470"
+ ],
+ "finished": "2026-12-27 17:37:12",
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "threads": 24,
+  "ram_gib": 63.5,
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "driver": "610.88",
+  "pcie": "gen5 x8"
+ }
+}

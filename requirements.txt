@@ -1,0 +1,6 @@
+psutil
+nvidia-ml-py
+requests
+numpy
+matplotlib
+pytest

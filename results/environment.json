@@ -1,0 +1,45 @@
+{
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "threads": 24,
+  "ram_gib": 63.5,
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "driver": "610.88",
+  "pcie": "gen5 x8"
+ },
+ "llama_server": [
+  "version: 1.2.0-dev (build 1, commit 63cce87)",
+  "built with Clang 19.1.1 for Windows AMD64"
+ ],
+ "python": "3.12.16",
+ "packages": {
+  "psutil": "7.2.2",
+  "nvidia-ml-py": "13.620.70",
+  "requests": "2.34.2",
+  "numpy": "2.3.5",
+  "matplotlib": "3.11.2"
+ },
+ "sha256": {
+  "Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf": "3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c",
+  "Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf": "5adee87dac6970b651dae0221d822f8ffbe99f3dbd49b9f654c750ae091a0634",
+  "Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf": "70d8ede707bb6c36bdd91c3d728b76378e61a991177cdcc7b65bee70dde5f5e7",
+  "mtp-Qwen4-35B-A3B-Q8_0.gguf": "26cf4dec3de9cbca3ed3f5a72278b091f86ab90320d4eaffc2b1557b744f7eb2",
+  "llama-server.exe": "5780d1874f1d8d3fa9e0f27e4902310024b02f767a8d9990372c950cba7d03b9",
+  "ggml-base.dll": "ca8952bfe8a2eaa06664b7beadd535b7ed753a43e0522f1edfaa541d29c3a937",
+  "ggml-cpu.dll": "ff694e58e61b504b789e94b33914112242996d46ae7159868467358084e86df9",
+  "ggml-cuda.dll": "9c9a67e38718d416c2a962bf8117b0aeb8a90295259faa4145410a8214aa6a05",
+  "ggml_llamacpp.dll": "b12250f5e32e279e5b9ee8aaea626b97477227d0fbf7afe327873ee479cae14f",
+  "libomp.dll": "0d6f110d0086696403e2a5fbce1558f5ff56bb1d402110ccf950e8f19209f2bf",
+  "llama-common.dll": "67f36e5b069b33265a416cc541ec28912d52f144a748fc8395dc055d883ff21c",
+  "llama-server-impl.dll": "f067432063bec530bbcdc7291a48dc61dd62335408c2f7aa52850991bc3fa375",
+  "llama.dll": "cbcd306df7208c55bad18be36b4cb7dae1b9347dbbc6010830660ff5eca1caeb",
+  "llm_engine.dll": "44edabe5c2adeba2cf1f6452ac13b43a8e6b261f2073b279c79c63f0b055d15e",
+  "lmstudiocore.dll": "1c3f17db3d7c40c6ab54d27200e3a90a67fe8b65bddba1d3b2c3b10e50a8bfe6",
+  "MSVCP140.dll": "59d325227321d52b9a523ea401ce6787a5d59f78229a0ff3a6f124e5d3445685",
+  "mtmd.dll": "a1a034522fdbfeb5e3607387bc8369e022dcb3bad96c82654474b5b717089d2e",
+  "VCOMP140.dll": "294397f642d824a97de354aa625f993a97f34d729eca1bde56d5a897ae574888",
+  "VCRUNTIME140.dll": "eb1ee979bf02324712346e5bdbfc59c785388bc50d18cc2688aae4b0734915a0",
+  "VCRUNTIME140_1.dll": "a14b4a42a2c6df04d6d53a8340816023d953406f7f3d94996c7cab30c414ff63"
+ }
+}

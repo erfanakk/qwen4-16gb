@@ -1,0 +1,148 @@
+{
+ "shared": [
+  "-c",
+  "16384",
+  "-np",
+  "1",
+  "--jinja",
+  "--cache-ram",
+  "0",
+  "--fit-device-limit",
+  "13800",
+  "--host",
+  "127.0.0.1"
+ ],
+ "configs": {
+  "baseline": {
+   "about": "Server defaults inside a 13.8 GB VRAM budget. --fit places whole expert layers, the rest runs on the CPU",
+   "args": []
+  },
+  "baseline-16-threads": {
+   "about": "Reference: baseline with 16 CPU threads instead of 24. Checks that the baseline is not held back by its thread count",
+   "args": [
+    "--threads",
+    "16"
+   ]
+  },
+  "table-in-ram": {
+   "about": "Keep the 11 GB n-gram table in RAM instead of reading rows from disk",
+   "args": [
+    "--lazy-mode",
+    "off"
+   ]
+  },
+  "expert-cache": {
+   "about": "All experts in RAM, the most used ones cached in VRAM",
+   "args": [
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "10470"
+   ]
+  },
+  "pinned-load": {
+   "about": "Host weights in pinned memory instead of a memory-mapped file",
+   "args": [
+    "--load-mode",
+    "none"
+   ]
+  },
+  "mtp": {
+   "about": "Speculative decoding with the model's own MTP head, 2 draft tokens. The draft model takes VRAM from expert layers",
+   "args": [
+    "-md",
+    "{draft}",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+   ]
+  },
+  "micro-batch": {
+   "about": "Prompt processed in chunks of 8192 tokens instead of 512. The larger buffers take VRAM from expert layers",
+   "args": [
+    "-b",
+    "8192",
+    "-ub",
+    "8192"
+   ]
+  },
+  "combined": {
+   "about": "All five. The expert cache is smaller than in expert-cache, so that everything fits the same VRAM budget",
+   "args": [
+    "--lazy-mode",
+    "off",
+    "--load-mode",
+    "none",
+    "-b",
+    "8192",
+    "-ub",
+    "8192",
+    "--spec-draft-n-ubatch",
+    "512",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "5850",
+    "-md",
+    "{draft}",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+   ]
+  },
+  "combined-hostlookup": {
+   "about": "combined, with the in-graph cache lookup turned off (llama.cpp issue 34508)",
+   "args": [
+    "--lazy-mode",
+    "off",
+    "--load-mode",
+    "none",
+    "-b",
+    "8192",
+    "-ub",
+    "8192",
+    "--spec-draft-n-ubatch",
+    "512",
+    "--fit",
+    "off",
+    "-ngl",
+    "99",
+    "--cpu-moe",
+    "--moe-cache-mib",
+    "5850",
+    "-md",
+    "{draft}",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+   ],
+   "env": {
+    "LLAMA_MOE_CACHE_IN_GRAPH": "0"
+   }
+  },
+  "combined-short-prompts": {
+   "about": "table-in-ram, pinned-load and mtp together, without the expert cache and the large micro-batch, which both delay the first token of short prompts",
+   "args": [
+    "--lazy-mode",
+    "off",
+    "--load-mode",
+    "none",
+    "-md",
+    "{draft}",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+   ]
+  }
+ }
+}

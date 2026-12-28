@@ -1,0 +1,38 @@
+{
+ "config": "micro-batch",
+ "cold_share_at_start": 0.943,
+ "vram_before_mib": 1104,
+ "busy_share": 0.178,
+ "valid": false,
+ "load_s": 60.6,
+ "wall_s": 95.6,
+ "args": [
+  "--port",
+  "8099",
+  "-c",
+  "16384",
+  "-np",
+  "1",
+  "--jinja",
+  "--cache-ram",
+  "0",
+  "--fit-device-limit",
+  "13800",
+  "--host",
+  "127.0.0.1",
+  "-b",
+  "8192",
+  "-ub",
+  "8192"
+ ],
+ "finished": "2026-12-27 16:28:36",
+ "hardware": {
+  "cpu": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "threads": 24,
+  "ram_gib": 63.5,
+  "os": "Windows-11-10.0.26300-SP0",
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "driver": "610.88",
+  "pcie": "gen5 x8"
+ }
+}
